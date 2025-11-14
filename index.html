@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mued — Portfolio </title>
+
+   <!-- <link rel="icon" href="/favicon.ico" type="image/x-icon">
+        if you have png favicon use: -->
+        <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+        
+
+  <!-- Fonts & icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+  <!-- Single-file CSS -->
+  <style>
+   /* --------------------------------------------------
+   🌈 ROOT VARIABLES — Colors, Layout Values
+-------------------------------------------------- */
+:root {
+  --accent: #ff6b6b;              /* প্রধান অ্যাকসেন্ট রং */
+  --glass-bg: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.08);
+  --text: #eaeaea;                /* মূল টেক্সট রং */
+  --muted: #bdbdbd;               /* হালকা টেক্সট */
+  --max-width: 1200px;            /* সর্বোচ্চ কনটেন্ট প্রস্থ */
+}
+
+/* --------------------------------------------------
+   🌐 BASE RESET & GLOBAL STYLE
+-------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+html {
+  height: 100%;
+  font-size: 82.5%;
+  scroll-behavior: smooth;
+  overflow-y: scroll;
+}
+
+body {
+  height: 100%;
+  color: var(--text);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  scroll-behavior: smooth;
+  overflow-y: scroll;
+
+  background:
+    linear-gradient(180deg, rgba(6,6,10,0.65), rgba(10,10,16,0.75)),
+    url('main.jpg') center/cover no-repeat fixed;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------
+   🧭 HEADER & NAVIGATION BAR
+-------------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 4rem);
+  max-width: var(--max-width);
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+
+  padding: 0.7rem 1.6rem;
+  backdrop-filter: blur(8px) saturate(120%);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+/* logo */
+.logo img {
+  width: 80px;  
+  height: 75px;      
+  display: block;    
+}
+
+/* Navbar links */
+.site-nav {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.site-nav a {
+  color: var(--text);
+  font-size: 1.6rem;
+  text-decoration: none;
+  padding: 0.4rem;
+  border-bottom: 3px solid transparent;
+  transition: .22s;
+}
+
+.site-nav a.active,
+.site-nav a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* --- Mobile Nav Toggle (Hamburger) --- */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.nav-toggle span {
+  width: 28px;
+  height: 3px;
+  background: #333;
+  display: block;
+  border-radius: 3px;
+}
+
+/* Open/Close Animation */
+.nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* --------------------------------------------------
+   🏠 HOME SECTION LAYOUT
+-------------------------------------------------- */
+main {
+  width: 100%;
+  padding-top: 1rem;     /* fixed header offset */
+  padding-bottom: 2rem;
+}
+
+.home {
+  min-height: 100vh;
+  width: 100%;
+  /* padding: 8rem 2rem 0 0; */
+  padding: 8rem 0 0.2rem 0;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+
+  position: relative;
+  z-index: 2;
+  flex-wrap: nowrap;        /* prevent overlap */
+}
+
+.card-left {
+  flex: 1;
+  min-width: 320px;
+  z-index: 2;
+}
+
+.card-right {
+  flex: 0 0 360px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+.home-img img {
+  width: 330px;
+  height: 330px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid rgba(255,255,255,0.15);
+  box-shadow: 0 0 40px rgba(255,107,107,0.25);
+}
+
+
+/* typing animation text */
+.typing-text {
+  font-size: 2.4rem;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.cursor {
+  color: var(--accent);
+  font-weight: 700;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%,50% { opacity: 1; }
+  51%,100% { opacity: 0; }
+}
+
+.home-content p {
+  color: #dcdcdc;
+  font-size: 1.6rem;
+  margin-bottom: 1.6rem;
+  max-width: 64rem;
+}
+
+/* social icons */
+.social-icons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+}
+
+.social-icons a {
+  width: 4.2rem;
+  height: 4.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  color: var(--accent);
+
+  border: 1px solid rgba(255,255,255,0.06);
+  background: transparent;
+  transition: .25s;
+  text-decoration: none;
+}
+
+.social-icons a:hover {
+  transform: translateY(-6px);
+  background: linear-gradient(135deg, rgba(255,107,107,0.95), rgba(255,255,255,0.04));
+  color: #fff;
+  box-shadow: 0 12px 40px rgba(255,107,107,0.14);
+}
+
+/* call-to-action buttons */
+.cta-row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.btn {
+  padding: 1rem 2.2rem;
+  border-radius: 40px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  border: 2px solid var(--accent);
+  background: rgba(255,107,107,0.07);
+  color: var(--accent);
+  transition: .25s;
+}
+
+.btn:hover {
+  background: var(--accent);
+  color: #000;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(255,107,107,0.18);
+}
+
+/* Secondary (ghost) button */
+.ghost {
+  padding: .9rem 1.6rem;
+  font-size: 1.4rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.03);
+  background: transparent;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* --------------------------------------------------
+   📌 UNIVERSAL SECTIONS (About, Skills, Services etc.)
+-------------------------------------------------- */
+section {
+  width: 100%;
+  min-height: 100vh;
+  scroll-snap-align: start;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 6rem 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* glassmorphism box */
+.glass-section {
+  padding: 2.4rem;
+  border-radius: 12px;
+  margin-bottom: 1.2rem;
+
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+.wrap-inner { padding: 2rem; }
+
+/* headings */
+.heading {
+  font-size: 2.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.heading span { color: var(--accent); }
+
+/* grids for services/skills/education/etc. */
+.services-container,
+.skills-container,
+.edu-grid,
+.exp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(18rem, 1fr));
+  gap: 1.6rem;
+  align-items: start;
+}
+
+.service-box,
+.skill-box,
+.edu-item,
+.exp-item {
+  display: flex;
+  flex-direction: column;
+}
+
+/* contact form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.form-row input,
+.contact-form textarea,
+.contact-form input {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.04);
+  color: var(--text);
+}
+
+/* footer */
+.site-footer {
+  text-align: center;
+  padding: 2.6rem;
+  font-size: 1.4rem;
+  color: var(--muted);
+}
+
+#typed { color: var(--accent); }
+
+
+/* --------------------------------------------------
+   📱 RESPONSIVE BREAKPOINTS
+-------------------------------------------------- */
+
+/* Medium screens */
+@media (max-width:1100px) {
+  .services-container,
+  .skills-container,
+  .edu-grid,
+  .exp-grid {
+    grid-template-columns: repeat(2, minmax(18rem, 1fr));
+  }
+
+  .card-left { flex: 0 0 26rem; }
+  .card-right { flex: 1 1 40rem; }
+}
+
+/* Mobile screens */
+  /* Responsive Fix */
+@media (max-width: 900px) {
+  .home {
+    flex-direction:column;
+    text-align: center;
+    padding: 8rem 0 0 0;
+    gap: 1.5rem;
+  }
+
+  .card-left, .card-right {
+    order: unset;
+    width: 100%;
+    flex: none;
+    }
+
+  .home-img img {
+    width: 150px;
+    height: 150px
+  }
+
+  .hm-text {
+    display: none;
+  }
+
+  h1, h2, h3, h4 {
+    font-size: calc(1.6rem + 2vw);
+ }
+
+ .btn, .ghost {
+    width: 100%;
+    text-align: center;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  .services-container,
+  .skills-container,
+  .edu-grid,
+  .exp-grid {
+    grid-template-columns: 1fr;
+    }
+
+    /* Mobile Nav */
+    .site-nav {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: var(--glass-bg);
+    flex-direction: column;
+    padding: 15px 20px;
+    gap: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    display: none;
+    z-index: 999;
+  }
+
+  .site-nav a {
+    width: 100%;
+    text-align: left;
+  }
+
+  .site-nav.open {
+    display: flex;
+    background-color: rgba(0, 0, 0, 0.32);
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+}
+
+
+/* --------------------------------------------------
+   🎀 SMALL UTILITIES
+-------------------------------------------------- */
+.muted { color: var(--muted); font-size: 1.3rem; }
+small  { font-size: 1.1rem; opacity: .95; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header wrap" role="banner">
+    <a class="logo" href="#home"><img src="/logo Mued.png" alt=""></a>
+
+    <nav class="site-nav" id="site-nav" role="navigation" aria-label="Main navigation">
+      <a href="#home" class="active">Home</a>
+      <a href="#services">Services</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a href="Mued_Hassan_CV.pdf" class="ghost" download title="Download CV">Download CV</a>
+    </nav>
+
+    <button id="nav-toggle" class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Home -->
+  
+    <section id="home" class="glass-section" aria-label="home">
+
+    <!-- LEFT: TEXT (Fixed) -->
+    <div class="glass card-left" style="text-align: center; padding: 8rem 0 0 1rem;">
+        <div class="home-img">
+        <img src="main.jpg" alt="Portrait">
+        </div>
+    </div>
+        
+  
+   <!-- RIGHT: IMAGE (Fixed) -->
+    <div class="glass card-right">
+        <div class="home-content">
+        <h1>Hi, I'm <span style="color:#ff6b6b;">Mued</span></h1>
+        <h3 class="typing-text">I'm a <span id="typed"></span><span class="cursor">|</span></h3>
+
+        <p>
+            I build clean, modern web experiences — from responsive websites to full-stack apps. 
+           <p class="hm-text">I focus on accessible interfaces, fast performance and readable code.</p>
+        </p>
+
+        <div class="social-icons">
+            <a href="https://www.linkedin.com/in/mueid-codesolver6337/"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://github.com/Mueid009"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.facebook.com/immueid.9/"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://www.instagram.com/deathboy_9_/"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+
+        <div class="cta-row">
+            <a class="btn" href="#contact">Hire me</a>
+            <a class="ghost" href="Md. Mued Hassan Cv.pdf" download>Download CV</a>
+        </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Services -->
+    <section id="services" class="glass-section" aria-labelledby="services-heading">
+      <div class="wrap-inner">
+        <h2 id="services-heading" class="heading">My <span>Services</span></h2>
+        <div class="services-container">
+          <article class="service-box glass">
+            <i class="fa-solid fa-code"></i>
+            <h3>Web Development</h3>
+            <p class="muted">Responsive and maintainable front-end & back-end implementations.</p>
+          </article>
+
+          <article class="service-box glass">
+            <i class="fa-solid fa-paint-brush"></i>
+            <h3>Web Design</h3>
+            <p class="muted">UX-focused visual design and component systems.</p>
+          </article>
+
+          <article class="service-box glass">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <h3>API Development</h3>
+            <p class="muted">Laravel API bulding and testing for Mobile Application.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="glass-section" aria-labelledby="skills-heading">
+      <div class="wrap-inner">
+        <h2 id="skills-heading" class="heading">My <span>Skills</span></h2>
+        <div class="skills-container">
+          <div class="skill-box">
+            <h4>HTML</h4>
+            <div class="skill-bar"><span class="skill-per html" style="width:90%"><small>90%</small></span></div>
+          </div>
+
+          <div class="skill-box">
+            <h4>CSS</h4>
+            <div class="skill-bar"><span class="skill-per css" style="width:80%"><small>80%</small></span></div>
+          </div>
+
+          <div class="skill-box">
+            <h4>JavaScript</h4>
+            <div class="skill-bar"><span class="skill-per js" style="width:70%"><small>70%</small></span></div>
+          </div>
+
+            <div class="skill-box">
+                <h4>PHP</h4>
+                <div class="skill-bar"><span class="skill-per php" style="width:75%"><small>75%</small></span></div>
+            </div>
+
+            <div class="skill-box">
+                <h4>Laravel</h4>
+                <div class="skill-bar"><span class="skill-per laravel" style="width:70%"><small>70%</small></span></div>
+            </div>
+
+            <div class="skill-box">
+                <h4>MySQL</h4>
+                <div class="skill-bar"><span class="skill-per mysql" style="width:65%"><small>65%</small></span></div>
+            </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="glass-section" aria-labelledby="education-heading">
+      <div class="wrap-inner">
+        <h2 id="education-heading" class="heading">My <span>Education</span></h2>
+        <div class="edu-grid">
+          <div class="edu-item glass">
+            <h3>B.Sc. in Computer Science &amp; Engineering</h3>
+            <h4 class="muted">Southeast University | 2020 - 2025</h4>
+            <p class="muted">Focused on web development, algorithms and databases.</p>
+          </div>
+
+          <div class="edu-item glass">
+            <h3>Higher Secondary Certificate</h3>
+            <h4 class="muted">Jhenidah College | 2017 - 2019</h4>
+            <p class="muted">Science stream.</p>
+          </div>
+
+          <div class="edu-item glass">
+            <h3>Secondary School Certificate</h3>
+            <h4 class="muted">Shishu Kunja School And College | 2015 - 2016</h4>
+            <p class="muted">Foundational education.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="glass-section" aria-labelledby="experience-heading">
+      <div class="wrap-inner">
+        <h2 id="experience-heading" class="heading">My <span>Experience</span></h2>
+        <div class="exp-grid">
+          <div class="exp-item glass">
+            <h3>Internship at Wizard Software &and;Technology Bangladesh Ltd.</h3>
+            <h4 class="muted">June 2025 - November 2025</h4>
+            <p class="muted">Worked on Back-end features, tests and code reviews.</p>
+          </div>
+
+          <div class="exp-item glass">
+            <h3>Freelance Web Developer</h3>
+            <h4 class="muted">January 2024 - Present</h4>
+            <p class="muted">Built websites and small apps for clients.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="glass-section" aria-labelledby="contact-heading">
+      <div class="wrap-inner">
+        <h2 id="contact-heading" class="heading">Contact <span>Me</span></h2>
+        <form class="contact-form" action="#" method="post" onsubmit="alert('Form submitted (demo). Replace action with your endpoint'); return false;">
+          <div class="form-row">
+            <input type="text" name="name" placeholder="Your name" required>
+            <input type="email" name="email" placeholder="Your email" required>
+          </div>
+          <textarea name="message" placeholder="Your message" rows="6" required></textarea>
+          <button class="btn" type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+  <footer class="site-footer wrap">
+    <p>&copy; 2024 Mued Hassan. All rights reserved.</p>
+  </footer>
+
+  <!-- Single-file JS -->
+  <script>
+    // Mobile nav toggle
+    (function () {
+      const navToggle = document.getElementById('nav-toggle');
+      const siteNav = document.getElementById('site-nav');
+      navToggle.addEventListener('click', () => {
+        const open = siteNav.classList.toggle('open');
+        navToggle.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      // Close nav on nav link click (mobile)
+      siteNav.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', () => {
+          siteNav.classList.remove('open');
+          navToggle.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+
+    // Simple typing loop
+    (function () {
+      const words = ['Web Developer','Software Developer','Web Designer','API Developer','Graphic Designer', 'Freelancer'];
+      const el = document.getElementById('typed');
+      let i = 0, j = 0, back = false;
+      function type() {
+        const word = words[i];
+        if (!back) {
+          el.textContent = word.slice(0, j+1);
+          j++;
+          if (j === word.length) { back = true; setTimeout(type, 800); return; }
+        } else {
+          el.textContent = word.slice(0, j-1);
+          j--;
+          if (j === 0) { back = false; i = (i+1) % words.length; }
+        }
+        setTimeout(type, back ? 60 : 90);
+      }
+      type();
+    })();
+
+    // Set "active" nav link on scroll
+    (function () {
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.site-nav a[href^="#"]');
+      function onScroll() {
+        const pos = window.scrollY + 120; // offset
+        sections.forEach(s => {
+          const top = s.offsetTop;
+          const bottom = top + s.offsetHeight;
+          const id = s.getAttribute('id');
+          const link = document.querySelector('.site-nav a[href="#' + id + '"]');
+          if (!link) return;
+          if (pos >= top && pos < bottom) {
+            navLinks.forEach(n => n.classList.remove('active'));
+            link.classList.add('active');
+          }
+        });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      document.addEventListener('DOMContentLoaded', onScroll);
+    })();
+
+    (function (){
+    const toggle = document.getElementById("nav-toggle");
+    const nav = document.getElementById("site-nav");
+
+    toggle.addEventListener("click", () => {
+        nav.classList.toggle("open");
+        const expanded = nav.classList.contains("open");
+        toggle.setAttribute("aria-expanded", expanded);
+    });
+    });
+  </script>
+</body>
+</html>
